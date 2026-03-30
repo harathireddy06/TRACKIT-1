@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrackIt - Transport</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Floating Header -->
+        <header class="floating-panel header-panel">
+            <div class="header-top">
+                <div class="brand">
+                    <span class="material-icons brand-icon" style="font-size:32px;">directions_bus_filled</span>
+                    <h1 data-i18n="APP_TITLE">TrackIt</h1>
+                </div>
+                <button id="langToggle" class="btn btn-secondary action-btn" data-speak="Language Switch">
+                    <span class="material-icons">g_translate</span>
+                    <span id="langText">EN</span>
+                </button>
+            </div>
+            
+            <div class="route-selection">
+                <div class="input-group">
+                    <span class="material-icons input-icon">trip_origin</span>
+                    <span class="select-wrapper">
+                        <label class="sr-only" data-i18n="FROM_LABEL">From</label>
+                        <select id="fromVillage" class="village-select"></select>
+                    </span>
+                </div>
+                <div class="route-divider">
+                    <span class="material-icons">south</span>
+                </div>
+                <div class="input-group">
+                    <span class="material-icons input-icon location-icon">location_on</span>
+                    <span class="select-wrapper">
+                        <label class="sr-only" data-i18n="TO_LABEL">To</label>
+                        <select id="toVillage" class="village-select"></select>
+                    </span>
+                </div>
+            </div>
+            <button id="findRouteBtn" class="btn btn-primary full-width action-btn" data-speak="SHOW_ROUTE">
+                <span class="material-icons">search</span> 
+                <span data-i18n="SHOW_ROUTE">Show Route</span>
+            </button>
+        </header>
+
+        <!-- Leaflet Map Container -->
+        <div id="map"></div>
+
+        <!-- Floating Controls Panel -->
+        <div class="floating-panel controls-panel" id="controlsPanel" style="display: none;">
+            <h3 data-i18n="SESSION_CONTROLS">Controls</h3>
+            <div class="controls-grid">
+                <button id="startTrackBtn" class="btn btn-action start-btn action-btn" data-speak="START_TRACKING">
+                    <span class="material-icons">play_arrow</span>
+                    <span data-i18n="START_TRACKING">Start</span>
+                </button>
+                <button id="stopTrackBtn" class="btn btn-action danger-btn action-btn" data-speak="STOP_TRACKING">
+                    <span class="material-icons">stop</span>
+                    <span data-i18n="STOP_TRACKING">Stop</span>
+                </button>
+                <button id="centerBusBtn" class="btn btn-action secondary-btn action-btn" data-speak="CENTER_BUS">
+                    <span class="material-icons">my_location</span>
+                </button>
+                <button id="hideRouteBtn" class="btn btn-action secondary-btn action-btn" data-speak="HIDE_ROUTE">
+                    <span class="material-icons">visibility_off</span>
+                </button>
+                <button id="resetMapBtn" class="btn btn-action outline-btn action-btn" data-speak="RESET">
+                    <span class="material-icons">restart_alt</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating Live Status Panel -->
+        <div class="floating-panel status-panel" id="statusPanel" style="display: none;">
+            <div class="status-header">
+                <h3 data-i18n="LIVE_STATUS">Live Status</h3>
+                <span class="pulse-indicator"></span>
+            </div>
+            <div class="status-details">
+                <div class="status-item">
+                    <span class="label" data-i18n="BUS_ID">Bus ID</span>
+                    <strong id="busIdValue" class="value-highlight">--</strong>
+                </div>
+                <div class="status-item">
+                    <span class="label" data-i18n="STATUS">Status</span>
+                    <strong id="statusValue" class="value-highlight text-primary">--</strong>
+                </div>
+                <div class="status-item">
+                    <span class="label" data-i18n="ETA">ETA</span>
+                    <strong class="value-highlight"><span id="etaValue">--</span> <span data-i18n="MINS">mins</span></strong>
+                </div>
+                <div class="status-item">
+                    <span class="label" data-i18n="DISTANCE">Distance</span>
+                    <strong class="value-highlight"><span id="distValue">--</span> <span data-i18n="KM">km</span></strong>
+                </div>
+                <div class="status-item">
+                    <span class="label" data-i18n="SPEED">Speed</span>
+                    <strong class="value-highlight"><span id="speedValue">--</span> <span data-i18n="KMH">km/h</span></strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mic Button Container -->
+    <div class="mic-btn-container">
+        <button id="micBtn" class="mic-btn" aria-label="Voice Command" data-speak="VOICE_ASSISTANT_READY">
+            <span class="material-icons" id="micIcon">mic</span>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="/static/js/voice.js"></script>
+    <script src="/static/js/map.js"></script>
+    <script src="/static/js/commandHandler.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
