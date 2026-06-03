@@ -300,7 +300,7 @@ class App {
         const lang = window.voice.currentLang;
         
         if (!fromId || !toId) {
-            const txt = Dictionary[lang]['ROUTE_NOT_SELECTED_FULL'] || (lang === 'TE' ? "దయచేసి గమ్యస్థానాన్ని ఎంచుకోండి" : "Please select a destination first");
+            const txt = Dictionary[lang]['ROUTE_SHOW_UNSELECTED_FINAL'] || (lang === 'TE' ? "దయచేసి ప్రారంభ స్థలం మరియు గమ్యస్థానాన్ని ఎంచుకోండి." : "Please select both starting and destination locations.");
             window.voice.speakDirectText(txt);
             return;
         }
@@ -308,6 +308,9 @@ class App {
         if (fromId === toId) return;
         
         try {
+            // Clear all previous speech/assigned messages immediately
+            if (window.speechSynthesis) window.speechSynthesis.cancel();
+
             const res = await fetch(`${API_URL}/route`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -319,20 +322,19 @@ class App {
             const fromName = lang === 'TE' ? data.from.name_te : data.from.name_en;
             const toName = lang === 'TE' ? data.to.name_te : data.to.name_en;
 
-            // Voice Output Trigger on Route Selection with natural phrases
             this.destinationAnnounced = false;
             
-            if (lang === 'TE') {
-                const teVoiceStr = `మార్గం చూపబడింది, ${fromName} నుండి ${toName} వరకు.`;
-                window.voice.speakDirectText(teVoiceStr);
-            } else {
-                const enVoiceStr = `Route shown from ${fromName} to ${toName}`;
-                window.voice.speakDirectText(enVoiceStr);
-            }
+            // ZERO-DEVIATION STRICT VOICE RESPONSE
+            const successTemplate = Dictionary[lang]['ROUTE_SHOW_SUCCESS_FINAL'] || (lang === 'TE' ? "[FROM] నుండి [TO] కు మార్గం కనిపించబడింది." : "[FROM] to [TO] route shown.");
+            const teVoiceStr = successTemplate.replace('[FROM]', fromName).replace('[TO]', toName);
+            window.voice.speakDirectText(teVoiceStr);
 
             this.map.drawRoute(data.route, {lat: data.from.lat, lon: data.from.lon, name: fromName}, {lat: data.to.lat, lon: data.to.lon, name: toName});
             this.controlsPanel.style.display = 'flex';
             this.statusPanel.style.display = 'none';
+
+            // Start route tracking automatically
+            await this.handleStartTracking();
         } catch (error) {
             console.error('Route error', error);
         }
@@ -371,14 +373,17 @@ class App {
     }
 
     handleCenterBus() {
+        // Clear all previous speech/assigned messages immediately
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        
         const success = this.map.centerBus();
         const lang = window.voice.currentLang;
         
         if (success) {
-            const txt = Dictionary[lang]['CENTERED'] || (lang === 'TE' ? "బస్ చూపిస్తుంది" : "Centered on bus");
+            const txt = Dictionary[lang]['BUS_LOC_SUCCESS'] || (lang === 'TE' ? "బస్ కనిపించబడింది." : "Showing bus location.");
             window.voice.speakDirectText(txt);
         } else {
-            const txt = Dictionary[lang]['BUS_NOT_TRACKING'] || (lang === 'TE' ? "బస్సు ప్రస్తుతం ట్రాకింగ్‌లో లేదు" : "Bus is not currently tracking");
+            const txt = Dictionary[lang]['BUS_LOC_FAIL'] || (lang === 'TE' ? "బస్ స్థానం అందుబాటులో లేదు. దయచేసి తరువాత ప్రయత్నించండి." : "Bus location unavailable.");
             window.voice.speakDirectText(txt);
         }
     }
@@ -404,7 +409,7 @@ class App {
         
         const txt = this.isRouteHidden ? 
             (window.voice.currentLang === 'TE' ? 'మార్గం దాచబడింది' : 'Route hidden') : 
-            (window.voice.currentLang === 'TE' ? 'మార్గం చూపించబడింది' : 'Route shown');
+            (window.voice.currentLang === 'TE' ? 'మార్గం కనిపించబడింది' : 'Route shown');
             
         window.voice.speakDirectText(txt);
     }

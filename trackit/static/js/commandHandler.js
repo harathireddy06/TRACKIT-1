@@ -14,7 +14,7 @@ class CommandHandler {
 
     detectIntent(transcript, currentLang) {
         const text = this.normalizeText(transcript);
-        
+
         let intent = {
             command: null,
             payload: null
@@ -26,7 +26,7 @@ class CommandHandler {
         for (let v of this.villagesList) {
             const nameEn = v.name_en.toLowerCase();
             const nameTe = v.name_te ? v.name_te.toLowerCase() : '';
-            
+
             if (text.includes(nameEn) || (nameTe && text.includes(nameTe))) {
                 foundVillages.push({
                     id: v.id,
@@ -61,19 +61,22 @@ class CommandHandler {
         // English
         if (text.includes("start tracking")) intent.command = "START_TRACKING";
         else if (text.includes("stop tracking")) intent.command = "STOP_TRACKING";
-        else if (text.includes("center on bus") || text.includes("center bus") || text.includes("where is bus") || text.includes("bus location") || text.includes("track bus") || text.includes("follow bus") || text.includes("locate bus")) intent.command = "CENTER_BUS";
+        else if (text.includes("center on bus") || text.includes("center bus") || text.includes("where is bus") || text.includes("bus location") || text.includes("track bus") || text.includes("follow bus") || text.includes("locate bus") || text.includes("bus chekkada")) intent.command = "CENTER_BUS";
         else if (text.includes("unhide route") || text.includes("make route visible") || text.includes("see route")) intent.command = "UNHIDE_ROUTE";
-        else if (text.includes("show route") || text.includes("display route") || text.includes("reveal route")) intent.command = "SHOW_ROUTE";
+        else if (text.includes("show route") || text.includes("display route") || text.includes("reveal route") || text.includes("route show")) intent.command = "SHOW_ROUTE";
         else if (text.includes("hide route") || text.includes("invisible route") || text.includes("remove route from map") || text.includes("clear route")) intent.command = "HIDE_ROUTE";
         else if (text.includes("reset map") || text.includes("reset") || text.includes("clear map") || text.includes("start over") || text.includes("restart map") || text.includes("new search") || text.includes("go back")) intent.command = "RESET_MAP";
-        
+
         // Telugu
         else if (text.includes("మార్గం చూపించు") || text.includes("మార్గం చూపించండి") || text.includes("maargam chupinchu") || text.includes("maargam chupinchandi")) {
             intent.command = "SHOW_ROUTE";
         }
         else if (text.includes("మార్గం దాచు") || text.includes("maargam dachu")) intent.command = "HIDE_ROUTE";
-        else if (text.includes("మళ్ళీ మొదటికి") || text.includes("మళ్ళీ ప్రారంభించు") || text.includes("mallii modatiki")) intent.command = "RESET_MAP";
-        else if (text.includes("బస్ చూపించు") || text.includes("ఎక్కడ ఉంది") || text.includes("bus chupinchu")) intent.command = "CENTER_BUS";
+        else if (text.includes("మళ్ళీ మొదటికి") || text.includes("మళ్ళి మొదటికి") || text.includes("మొదటికి") || text.includes("ప్రారంభించు") ||
+            text.includes("mallii modatiki") || text.includes("malli modhatiki") || text.includes("malli modatiki") || text.includes("modhatiki") || text.includes("modatiki")) {
+            intent.command = "RESET_MAP";
+        }
+        else if (text.includes("బస్ చూపించు") || text.includes("ఎక్కడ ఉంది") || text.includes("bus chupinchu") || text.includes("బస్ ఎక్కడ ఉంది") || text.includes("bus ఎక్కడ ఉంది") || text.includes("bus chekkada")) intent.command = "CENTER_BUS";
         else if (text.includes("ట్రాకింగ్ ప్రారంభించు") || text.includes("tracking prarambhinchu") || text.includes("praram") || text.includes("ప్రారంభించండి")) intent.command = "START_TRACKING";
         else if (text.includes("ట్రాకింగ్ ఆపు") || text.includes("tracking aapu") || text.includes("aapandi") || text.includes("ఆపండి")) intent.command = "STOP_TRACKING";
         else if (text.includes("ఎక్కడ") || text.includes("ekkada")) intent.command = "CENTER_BUS";

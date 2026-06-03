@@ -26,7 +26,12 @@ const Dictionary = {
         RESET_MSG: "The map has been reset",
         BUS_NOT_TRACKING: "Bus is not currently tracking",
         ROUTE_NOT_SELECTED: "Please select a route first",
-        ROUTE_NOT_SELECTED_FULL: "Please select a destination village first"
+        ROUTE_NOT_SELECTED_FULL: "Please select a destination village first",
+        ROUTE_SHOW_PROMPT: "Please select both starting and destination locations.",
+        ROUTE_SHOW_SUCCESS_FINAL: "[FROM] నుండి [TO] కు మార్గం కనిపించబడింది.",
+        ROUTE_SHOW_UNSELECTED_FINAL: "దయచేసి ప్రారంభ స్థలం మరియు గమ్యస్థానాన్ని ఎంచుకోండి.",
+        BUS_LOC_SUCCESS: "Showing the current live location of the bus.",
+        BUS_LOC_FAIL: "Bus location is currently unavailable. please try again later."
     },
     TE: {
         APP_TITLE: "ట్రాక్ఐటి",
@@ -50,12 +55,13 @@ const Dictionary = {
         KMH: "కి.మీ/గం",
         ARRIVED: "గమ్యం చేరుకుంది",
         STOPPED: "ఆగింది",
-        CENTERED: "బస్ చూపించబడింది",
+        CENTERED: "బస్ కనిపించబడింది",
         HIDDEN: "మార్గం దాచబడింది",
         RESET_MSG: "మ్యాప్ రీసెట్ చేయబడింది",
-        BUS_NOT_TRACKING: "బస్సు ప్రస్తుతం ట్రాకింగ్‌లో లేదు",
-        ROUTE_NOT_SELECTED: "ముందుగా ఒక మార్గాన్ని ఎంచుకోండి",
-        ROUTE_NOT_SELECTED_FULL: "దయచేసి గమ్యస్థానాన్ని ఎంచుకోండి"
+        ROUTE_SHOW_SUCCESS_FINAL: "[FROM] నుండి [TO] కు మార్గం కనిపించబడింది.",
+        ROUTE_SHOW_UNSELECTED_FINAL: "దయచేసి ప్రారంభ స్థలం మరియు గమ్యస్థానాన్ని ఎంచుకోండి.",
+        BUS_LOC_SUCCESS: "బస్ కనిపించబడింది.",
+        BUS_LOC_FAIL: "బస్ స్థానం అందుబాటులో లేదు. దయచేసి తరువాత ప్రయత్నించండి."
     }
 };
 
